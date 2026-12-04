@@ -570,3 +570,16 @@ body { background: #fffdfa; }
   .flow .k::before { width: 44px; height: 44px; }
   .ph { padding: 48px 0 44px; }
 }
+
+/* ---------- スマホ：画面下に常に出すボタン ---------- */
+.sp-bar { display: none; }
+@media (max-width: 760px) {
+  .sp-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: #24150ef2; backdrop-filter: blur(10px); box-shadow: 0 -10px 30px -12px #00000080; }
+  .sp-bar::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--roast); }
+  .sp-btn { display: flex; align-items: center; justify-content: center; gap: 8px; height: 50px; border-radius: 999px; font-weight: 700; font-size: 14.5px; letter-spacing: .04em; color: #fff; border: 1px solid #ffffff80; background: #ffffff14; }
+  .sp-btn.main { background: var(--amber); border-color: var(--amber); }
+  .sp-btn:active { transform: scale(.97); }
+  .sp-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  body.has-sp-bar { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+  body.has-sp-bar .ft { padding-bottom: 20px; }
+}

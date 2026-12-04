@@ -69,11 +69,27 @@
       });
       $('main').innerHTML = doneHTML({
         ...r, title: '受け付けました',
-        msg: `${f.kind === 'order' ? 'ご注文の依頼' : '見積の依頼'}を受け付けました。内容を確認のうえ、担当者よりメールでご連絡します。`
+        msg: `${{ order: 'ご注文の依頼', sample: 'サンプルのご注文' }[f.kind] || 'お見積りの依頼'}を受け付けました。内容を確認のうえ、担当者よりメールでご連絡します。`
       });
       scrollTo(0, 0);
     } catch (ex) { $('#oemBtn').disabled = false; err.textContent = ex.message; err.classList.add('on'); }
   });
+
+  // スマホ下部のボタンなどから ?kind=sample / ?kind=estimate で来たときは、依頼の種類を選んでおく
+  const kind = new URLSearchParams(location.search).get('kind');
+  const kindInput = kind && $(`#oemForm input[name=kind][value="${CSS.escape(kind)}"]`);
+  const btnLabel = { estimate: 'この内容で見積を依頼する', sample: 'この内容でサンプルを注文する', order: 'この内容で注文を依頼する' };
+  const setBtn = v => { $('#oemBtn').firstChild.textContent = (btnLabel[v] || 'この内容で送信する') + ' '; };
+  if (kindInput) {
+    kindInput.checked = true;
+    if (kind === 'sample') {
+      $('.ph h1').textContent = 'サンプルのご注文';
+      $('.ph .crumb').textContent = 'SAMPLE ORDER';
+      $('.ph p:not(.crumb)').innerHTML = 'ご希望の豆・パッケージ・数量の目安を選んでお送りください。<br>サンプルの内容と費用を、担当者よりご案内します。';
+    }
+  }
+  setBtn($('#oemForm input[name=kind]:checked').value);
+  $('#oemForm').addEventListener('change', e => { if (e.target.name === 'kind') setBtn(e.target.value); });
 
   draw();
 })();

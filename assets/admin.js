@@ -15,6 +15,7 @@
   let data = clone({ oem: OEM });
   const saveData = msg => { ls.set('fuk_admin_data', data); toast(msg || '保存しました'); };
   const oems = () => ls.get('fuk_oem_requests', []);
+  const KIND = { estimate: '見積', sample: 'サンプル', order: '注文' };
   const OEM_ST = ['新規', '見積送付済み', 'サンプル確認中', '製造中', '納品済み', '見送り'];
 
   let tT;
@@ -55,7 +56,7 @@
       </dl>
       ${!e.length ? `<div class="none" style="margin-top:28px">まだ依頼はありません。<br>画面の動きを確かめるために、サンプルのデータを入れることができます。<br><button class="btn sm" data-act="seed">サンプルデータを入れる</button></div>` : `
       <h2>最近のOEM依頼 <a class="lnk" data-go="oem">すべて見る</a></h2>
-      <div class="scroll-x"><table class="tbl"><tbody>${e.slice(-6).reverse().map(x => `<tr><td class="ref">${x.ref}</td><td>${esc(x.customer.company)}<small>${esc(x.customer.biz || '')}</small></td><td>${x.customer.kind === 'order' ? '注文' : '見積'}</td><td>${(x.spec.lot || 0).toLocaleString()}袋</td><td class="num">${yen(x.estimate?.total)}</td><td><span class="pill ${(x.status || '新規') === '新規' ? 'soon' : ''}">${x.status || '新規'}</span></td></tr>`).join('')}</tbody></table></div>`}`;
+      <div class="scroll-x"><table class="tbl"><tbody>${e.slice(-6).reverse().map(x => `<tr><td class="ref">${x.ref}</td><td>${esc(x.customer.company)}<small>${esc(x.customer.biz || '')}</small></td><td>${KIND[x.customer.kind] || '見積'}</td><td>${(x.spec.lot || 0).toLocaleString()}袋</td><td class="num">${yen(x.estimate?.total)}</td><td><span class="pill ${(x.status || '新規') === '新規' ? 'soon' : ''}">${x.status || '新規'}</span></td></tr>`).join('')}</tbody></table></div>`}`;
     },
 
     oem() {
@@ -63,7 +64,7 @@
       return `<h1>OEM requests</h1><p class="h-sub">OEMの見積・注文の依頼です。</p>
       ${list.length ? `<div class="scroll-x"><table class="tbl"><thead><tr><th>受付番号</th><th>日時</th><th>会社・店舗</th><th>種類</th><th>ロット</th><th>概算</th><th>状況</th><th></th></tr></thead><tbody>
       ${list.map(x => `<tr><td class="ref">${x.ref}</td><td>${day(x.at)}</td><td>${esc(x.customer.company)}<small>${esc(x.customer.name)}</small></td>
-        <td>${x.customer.kind === 'order' ? '注文' : '見積'}</td><td>${(x.spec.lot || 0).toLocaleString()}袋</td><td class="num">${yen(x.estimate?.total)}</td>
+        <td>${KIND[x.customer.kind] || '見積'}</td><td>${(x.spec.lot || 0).toLocaleString()}袋</td><td class="num">${yen(x.estimate?.total)}</td>
         <td>${stSelect('fuk_oem_requests', x.ref, x.status, OEM_ST)}</td><td><a class="lnk" data-open="${x.ref}">${open[x.ref] ? '閉じる' : '詳細'}</a></td></tr>
         ${open[x.ref] ? `<tr class="detail"><td colspan="8"><dl>
           <dt>内容</dt><dd>${esc(oemSpec(x.spec))}</dd>
@@ -136,7 +137,7 @@
       ls.set('fuk_oem_requests', [...oems(),
         oe('OEM-SAMPLE1', 70, '製造中', 'サンプル珈琲焙煎所', 'コーヒーショップ・ロースター', 'order', { bean: 'bring', gram: 'g10', color: 'kraft', pack: 'label', lot: 500, brand: 'SAMPLE ROASTERS' }, '自店のブレンドを持ち込みたいです。'),
         oe('OEM-SAMPLE2', 26, '見積送付済み', 'ホテルサンプル福岡', 'ホテル・旅館', 'estimate', { bean: 'fuk-blend', gram: 'g10', color: 'black', pack: 'print', lot: 3000, brand: 'HOTEL SAMPLE' }, '客室用に検討しています。'),
-        oe('OEM-SAMPLE3', 3, '新規', '株式会社サンプル', '企業・オフィス', 'estimate', { bean: 'fuk-single', gram: 'g12', color: 'white', pack: 'label', lot: 300, brand: 'SAMPLE Inc.' }, '周年記念のノベルティ用です。')]);
+        oe('OEM-SAMPLE3', 3, '新規', '株式会社サンプル', '企業・オフィス', 'sample', { bean: 'fuk-single', gram: 'g12', color: 'white', pack: 'label', lot: 300, brand: 'SAMPLE Inc.' }, '周年記念のノベルティ用です。')]);
       toast('サンプルデータを入れました'); render();
     },
     wipe() { if (confirm('OEM依頼をすべて削除しますか？')) { ls.set('fuk_oem_requests', []); toast('削除しました'); render(); } },
