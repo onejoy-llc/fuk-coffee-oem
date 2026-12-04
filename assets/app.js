@@ -205,7 +205,7 @@ if (page === 'home') {
     setTimeout(() => { if (hv.classList.contains('on') && getComputedStyle(hv).opacity < 0.5) hv.classList.add('instant'); }, 4200);
   }
   const sign = n => n === 0 ? '基本料金' : (n > 0 ? '+' : '−') + '¥' + Math.abs(n) + '／袋';
-  const tones = ['#a58b6f', '#7a5b45', '#b0734a', '#4a3a31'];
+  const tones = ['linear-gradient(135deg,#d2a874,#b98552)', 'linear-gradient(135deg,#a9744a,#8a5633)', 'linear-gradient(135deg,#7a4b2c,#5c3620)', 'linear-gradient(135deg,#472a1b,#2a1810)'];   // 浅煎り→深煎り
   const short = { 'fuk-blend': 'FUKのブレンド', 'fuk-single': 'シングルオリジン', bring: '豆の持ち込み', original: 'オリジナル開発' };
   const swatch = { white: '#fafaf7', black: '#151514', kraft: '#c9a97c' };
   $('#pickBeans').innerHTML = OEM.beans.map((b, i) => `<div class="pick">
