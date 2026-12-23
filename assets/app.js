@@ -131,7 +131,7 @@ if (page === 'home') {
     else { hv.addEventListener('playing', show, { once: true }); hv.play().catch(() => hv.addEventListener('loadeddata', show)); }
     hv.addEventListener('timeupdate', () => {
       if (!hv.duration) return;
-      hv.classList.toggle('out', hv.currentTime > hv.duration - 0.7 || hv.currentTime < 0.08);
+      hv.classList.toggle('out', hv.currentTime > hv.duration - 1.1 || hv.currentTime < 0.08);
     });
     $('.hero').classList.add('ready');
     // 念のための保険：演出が進まない環境でも、文字と動画は必ず表示する

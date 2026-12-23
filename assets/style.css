@@ -630,3 +630,19 @@ body { background: #fffdfa; }
   .submit-row .btn { width: 100%; padding: 0 12px; }
   .form.solo { padding-bottom: 64px; }
 }
+
+/* ---------- ヒーロー動画（焙煎機の映像）：うっすらフェード ---------- */
+.hero-video { object-position: 62% center; transform: scale(1.06); transition: opacity 2.4s ease, transform 14s cubic-bezier(.2, .6, .2, 1); }
+.hero-video.on.out { transition: opacity 1.1s ease, transform 14s cubic-bezier(.2, .6, .2, 1); }
+.hero::before { background:
+  linear-gradient(90deg, #24150ecc 0%, #24150e8c 34%, #24150e26 62%, #24150e00 82%),
+  linear-gradient(180deg, #24150e59 0%, #24150e00 22%, #24150e00 62%, #24150eb3 100%); }
+.hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(120% 90% at 70% 45%, #24150e00 55%, #24150e73 100%); pointer-events: none; }
+.hero h1 { text-shadow: 0 2px 24px #00000080; }
+.hero .sub { text-shadow: 0 1px 12px #00000080; }
+.hero-in { padding: 150px 0 168px; }
+@media (max-width: 760px) {
+  .hero-video { object-position: 66% center; }
+  .hero::before { background: linear-gradient(180deg, #24150e99 0%, #24150e66 45%, #24150ecc 100%); }
+  .hero-in { padding: 84px 0 112px; }
+}
