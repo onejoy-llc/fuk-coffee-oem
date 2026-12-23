@@ -19,24 +19,15 @@ const DRIPBAGS = [
     desc: 'ヴォルカン・アズールの豆。フレッシュなブドウのような香りと、ほんのりマカダミアナッツ。' }
 ];
 
-/* ---------- OEMの料金設定（すべて仮の金額・税別） ---------- */
+/* ---------- OEMの設定（金額・納期はすべて仮の数字） ---------- */
 const DEFAULT_OEM = {
-  lots: [
-    { qty: 100, unit: 140 },
-    { qty: 300, unit: 120 },
-    { qty: 500, unit: 105 },
-    { qty: 1000, unit: 92 },
-    { qty: 3000, unit: 82 }
-  ],
+  minLot: 100,                                   // 最小ロット（袋）
+  leadTime: 'デザイン確定から約3〜4週間',          // 納期の目安
   beans: [
-    { id: 'fuk-blend', code: 'FUK', label: 'FUKのブレンドを使う', note: '店で出している TRANSIT BLEND などから選ぶ', add: 0, setup: 0 },
-    { id: 'fuk-single', code: 'SGL', label: 'FUKのシングルオリジンを使う', note: 'エルサルバドル／コスタリカなど', add: 10, setup: 0 },
-    { id: 'bring', code: 'BYO', label: '自店の焙煎豆を持ち込む', note: 'ロースター様向け。充填と包装だけお任せ', add: -25, setup: 0 },
-    { id: 'original', code: 'NEW', label: 'オリジナルブレンドを開発する', note: '味の方向を伺い、試作して決める', add: 15, setup: 30000 }
-  ],
-  grams: [
-    { id: 'g10', label: '10g', note: '標準', add: 0 },
-    { id: 'g12', label: '12g', note: 'しっかり濃いめ', add: 8 }
+    { id: 'fuk-blend', label: 'FUKのブレンドを使う', note: '店で出している TRANSIT BLEND などから選ぶ' },
+    { id: 'fuk-single', label: 'FUKのシングルオリジンを使う', note: 'エルサルバドル／コスタリカなど' },
+    { id: 'bring', label: '自店の焙煎豆を持ち込む', note: 'ロースター様向け。充填と包装だけお任せ' },
+    { id: 'original', label: 'オリジナルブレンドを開発する', note: '味の方向を伺い、試作して決める' }
   ],
   colors: [
     { id: 'white', label: 'ホワイト' },
@@ -44,19 +35,26 @@ const DEFAULT_OEM = {
     { id: 'kraft', label: 'クラフト' }
   ],
   packs: [
-    { id: 'plain', label: '無地の袋', note: 'そのまま、または自店でシール貼り', add: 0, setup: 0, min: 100 },
-    { id: 'label', label: 'ラベルシール貼り', note: 'データ入稿でOK。小ロット向き', add: 12, setup: 0, min: 100 },
-    { id: 'print', label: 'オリジナル印刷の袋', note: '袋そのものに印刷。1,000袋から', add: 18, setup: 30000, min: 1000 }
+    { id: 'plain', label: '無地の袋', note: 'そのまま、または自店でシール貼り' },
+    { id: 'label', label: 'ラベルシール貼り', note: 'データ入稿でOK。小ロット向き' },
+    { id: 'print', label: 'オリジナル印刷の袋', note: '袋そのものに印刷' }
   ],
-  leadTime: 'デザイン確定から約3〜4週間'
+  // お見積り例（トップページに表示）
+  examples: [
+    { title: 'コーヒーショップの物販用', bean: '自店の焙煎豆を持ち込み', pack: 'ラベルシール貼り', qty: '300袋', total: 32100, unit: 107, extra: '' },
+    { title: '企業のノベルティ用', bean: 'FUKのブレンド', pack: 'ラベルシール貼り', qty: '1,000袋', total: 104000, unit: 104, extra: '' },
+    { title: 'ホテルの客室用', bean: 'FUKのブレンド', pack: 'オリジナル印刷の袋', qty: '3,000袋', total: 330000, unit: 110, extra: '初期費用（版代など）¥30,000 を含む' }
+  ],
+  guideNote: '上の金額は、だいたいの目安です。ロールごとのご購入や、より大きな数量など、掲載している以外の条件にも対応できます。内容に合わせて個別にお見積りしますので、お気軽にご相談ください。'
 };
 
 /* ---------- 実際に使う値を決める ----------
    優先順位： ①管理画面で編集中の内容（このブラウザ内） → ②published.js → ③上の初期値 */
-const FUK_SAVED = (() => { try { return JSON.parse(localStorage.getItem('fuk_admin_data')); } catch { return null; } })();
-const OEM = (FUK_SAVED && FUK_SAVED.oem) || (window.FUK_PUBLISHED && window.FUK_PUBLISHED.oem) || DEFAULT_OEM;
+const FUK_SAVED = (() => { try { return JSON.parse(localStorage.getItem('fuk_admin_data_v2')); } catch { return null; } })();
+const FUK_PUB = window.FUK_PUBLISHED && window.FUK_PUBLISHED.oem && window.FUK_PUBLISHED.oem.examples ? window.FUK_PUBLISHED : null;
+const OEM = (FUK_SAVED && FUK_SAVED.oem) || (FUK_PUB && FUK_PUB.oem) || DEFAULT_OEM;
 
-/* ---------- 見積・注文の送信先 ----------
+/* ---------- 相談・見積の送信先 ----------
    空のままだと「デモモード」（送信内容をブラウザ内に保存するだけ）で動きます。
    本番では、依頼を受け取るAPIやフォームサービスのURLを入れてください。 */
 const ENDPOINT = { oem: '' };

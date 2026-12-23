@@ -4,84 +4,69 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>お見積り・ご注文｜FUK COFFEE ドリップバッグOEM</title>
+<title>ご相談・お見積り｜FUK COFFEE ドリップバッグOEM</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Jost:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=11">
+<link rel="stylesheet" href="assets/style.css?v=13">
 </head>
 <body data-page="oem">
 <main>
 
 <section class="ph"><div class="wrap">
-  <p class="crumb">ESTIMATE / ORDER</p>
-  <h1>お見積り・ご注文</h1>
-  <p>豆・パッケージ・数量を選ぶと、その場で概算の金額が出ます。<br>そのままお見積り・ご注文の依頼まで進めます。</p>
+  <p class="crumb">CONTACT</p>
+  <h1>ご相談・お見積り</h1>
+  <p>内容が決まっていなくても大丈夫です。わかる範囲でご記入ください。<br>担当者より、個別にご案内します。</p>
 </div></section>
 <div class="wrap" id="oemRoot">
-  <div class="oem-grid">
-    <form class="form" id="oemForm" novalidate>
-      <div class="step-box">
-        <span class="step-k">STEP 1</span><h2 class="st">コーヒー豆を選ぶ</h2><p>どの豆を使いますか？</p>
-        <div class="opts c2" id="optBeans"></div>
+  <form class="form solo" id="oemForm" novalidate>
+    <div class="step-box">
+      <span class="step-k">STEP 1</span><h2 class="st">ご依頼の内容</h2>
+      <div class="opts c3">
+        <label class="opt"><input type="radio" name="kind" value="consult"><div><b>まずは相談したい</b><small>何から決めればいいか聞きたい</small></div></label>
+        <label class="opt"><input type="radio" name="kind" value="estimate" checked><div><b>見積がほしい</b><small>金額と納期を確認したい</small></div></label>
+        <label class="opt"><input type="radio" name="kind" value="sample"><div><b>サンプルを注文したい</b><small>味と仕上がりを確認したい</small></div></label>
       </div>
-      <div class="step-box">
-        <span class="step-k">STEP 2</span><h2 class="st">パッケージを選ぶ</h2><p>デザインの入れ方と、袋の色を選んでください。</p>
-        <div class="opts c3" id="optPacks"></div>
-        <div class="fld"><span>袋の色</span><div class="opts c3" id="optColors" style="margin-top:0"></div></div>
-        <div class="fr">
-          <label class="fld"><span>袋に入れる名前（プレビュー用）</span><input id="brand" maxlength="24" placeholder="例：YOUR SHOP" autocomplete="off"></label>
-          <div class="fld"><span>1袋の内容量</span><div class="opts c2" id="optGrams" style="margin-top:0"></div></div>
-        </div>
+    </div>
+    <div class="step-box">
+      <span class="step-k">STEP 2</span><h2 class="st">ご希望の内容</h2><p>未定の項目は「未定・相談したい」のままで大丈夫です。</p>
+      <div class="fld"><span>コーヒー豆</span><div class="opts c2" id="optBeans" style="margin-top:0"></div></div>
+      <div class="fld"><span>パッケージ</span><div class="opts c2" id="optPacks" style="margin-top:0"></div></div>
+      <div class="fr">
+        <label class="fld"><span>袋の色</span><select name="color" id="selColor"></select></label>
+        <label class="fld"><span>数量の目安</span><select name="qty">
+          <option>未定・相談したい</option><option>100〜300袋</option><option>300〜500袋</option><option>500〜1,000袋</option><option>1,000〜3,000袋</option><option>3,000〜5,000袋</option><option>5,000袋以上</option><option>ロールごとの購入を希望</option>
+        </select></label>
       </div>
-      <div class="step-box">
-        <span class="step-k">STEP 3</span><h2 class="st">数量を選ぶ</h2><p>何袋つくりますか？</p>
-        <div class="opts c5" id="optLots"></div>
-        <p class="note">これより多い数量や、複数種類のご注文は、備考欄にご記入ください。</p>
+      <div class="fr">
+        <label class="fld"><span>用途</span><select name="biz"><option>コーヒーショップ・ロースター</option><option>ホテル・旅館</option><option>企業・オフィス</option><option>ブライダル・イベント</option><option>その他</option></select></label>
+        <label class="fld"><span>ご希望の納期</span><input name="due" type="date"></label>
       </div>
-      <div class="step-box">
-        <span class="step-k">STEP 4</span><h2 class="st">お客様情報</h2><p>ご連絡先を教えてください。</p>
-        <div class="fr">
-          <label class="fld"><span>会社名・店舗名<i>必須</i></span><input name="company" required autocomplete="organization"></label>
-          <label class="fld"><span>ご担当者名<i>必須</i></span><input name="name" required autocomplete="name"></label>
-        </div>
-        <div class="fr">
-          <label class="fld"><span>メールアドレス<i>必須</i></span><input name="email" type="email" required autocomplete="email"></label>
-          <label class="fld"><span>電話番号</span><input name="tel" type="tel" autocomplete="tel"></label>
-        </div>
-        <div class="fr">
-          <label class="fld"><span>業種</span><select name="biz"><option>コーヒーショップ・ロースター</option><option>ホテル・旅館</option><option>企業・オフィス</option><option>ブライダル・イベント</option><option>その他</option></select></label>
-          <label class="fld"><span>ご希望の納期</span><input name="due" type="date"></label>
-        </div>
-        <div class="fld"><span>ご依頼の種類</span>
-          <div class="opts c3" style="margin-top:0">
-            <label class="opt"><input type="radio" name="kind" value="estimate" checked><div><b>まずは見積がほしい</b><small>正式な金額と納期を確認したい</small></div></label>
-            <label class="opt"><input type="radio" name="kind" value="sample"><div><b>サンプルを注文したい</b><small>味と仕上がりを実物で確認したい</small></div></label>
-            <label class="opt"><input type="radio" name="kind" value="order"><div><b>この内容で注文したい</b><small>製造の手配へ進みたい</small></div></label>
-          </div>
-        </div>
-        <label class="fld"><span>備考・ご質問</span><textarea name="note" placeholder="味のイメージ、用途、デザインについてなど"></textarea></label>
+    </div>
+    <div class="step-box">
+      <span class="step-k">STEP 3</span><h2 class="st">お客様情報</h2>
+      <div class="fr">
+        <label class="fld"><span>会社名・店舗名<i>必須</i></span><input name="company" required autocomplete="organization"></label>
+        <label class="fld"><span>ご担当者名<i>必須</i></span><input name="name" required autocomplete="name"></label>
       </div>
-    </form>
-
-    <aside class="pass">
-      <div class="pass-top">概算のお見積り</div>
-      <div class="pass-prev" id="prev"></div>
-      <div class="pass-body">
-        <dl id="passList"></dl>
-        <button class="btn accent full" form="oemForm" id="oemBtn">この内容で送信する <span class="arr">→</span></button>
+      <div class="fr">
+        <label class="fld"><span>メールアドレス<i>必須</i></span><input name="email" type="email" required autocomplete="email"></label>
+        <label class="fld"><span>電話番号</span><input name="tel" type="tel" autocomplete="tel"></label>
+      </div>
+      <label class="fld"><span>ご相談内容・ご質問</span><textarea name="note" placeholder="味のイメージ、用途、パッケージのご希望など"></textarea></label>
+      <div class="submit-row">
+        <button class="btn accent" id="oemBtn">この内容で送信する <span class="arr">→</span></button>
         <p class="err" id="oemErr"></p>
-        <p class="note">※ 金額は仮の概算（税別・送料別）です。正式なお見積りは送信後にご案内します。</p>
+        <p class="note">送信後、担当者よりメールでご連絡します。</p>
       </div>
-    </aside>
-  </div>
+    </div>
+  </form>
 </div>
-
 </main>
-<script src="assets/published.js?v=11"></script>
-<script src="assets/data.js?v=11"></script>
-<script src="assets/app.js?v=11"></script>
-<script src="assets/oem.js?v=11"></script>
+<script src="assets/published.js?v=13"></script>
+<script src="assets/data.js?v=13"></script>
+<script src="assets/app.js?v=13"></script>
+<script src="assets/oem.js?v=13"></script>
 </body>
 </html>
